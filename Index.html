@@ -1,0 +1,593 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unity Soul Sdn. Bhd. - Company Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1a3a5f 0%, #2c5282 100%);
+            color: white;
+            padding: 30px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.8rem;
+            color: #4fd1c7;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .company-status {
+            background-color: #2dce89;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            padding: 18px 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #2b6cb0;
+        }
+        
+        .nav-links a.active {
+            color: #2b6cb0;
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #2b6cb0;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 40px 0;
+        }
+        
+        .section-title {
+            color: #2d3748;
+            border-left: 5px solid #2b6cb0;
+            padding-left: 15px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        .info-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            margin-bottom: 15px;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+        
+        .info-value {
+            color: #2d3748;
+            font-size: 1.05rem;
+        }
+        
+        /* Directors & Shareholders */
+        .people-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .person-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .person-name {
+            font-size: 1.3rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        /* Financial Summary */
+        .financial-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+        }
+        
+        .financial-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .financial-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2b6cb0;
+            margin: 10px 0;
+        }
+        
+        .financial-label {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1a202c;
+            color: #cbd5e0;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #2d3748;
+            font-size: 0.9rem;
+            color: #a0aec0;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                padding: 12px 15px;
+            }
+            
+            .nav-links a.active::after {
+                bottom: -12px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .people-grid, .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>UNITY SOUL SDN. BHD.</h1>
+                    <p>Incorporated on 15 October 2025</p>
+                </div>
+            </div>
+            <div class="company-status">
+                <i class="fas fa-check-circle"></i> EXISTING COMPANY
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <ul class="nav-links">
+                <li><a href="#overview" class="active">Company Overview</a></li>
+                <li><a href="#directors">Directors & Officers</a></li>
+                <li><a href="#shareholders">Shareholders</a></li>
+                <li><a href="#financial">Financial Summary</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Company Overview -->
+        <section id="overview" class="section">
+            <h2 class="section-title">Company Overview</h2>
+            
+            <div class="info-card">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Registration Number</div>
+                        <div class="info-value">202501048546 (1649954-M)</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Incorporation Date</div>
+                        <div class="info-value">15 October 2025</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Company Type</div>
+                        <div class="info-value">Private Limited Company</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Business Nature</div>
+                        <div class="info-value">Activities of holding companies; Wholesale of a variety of goods without any particular specialization</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Registered Address</div>
+                        <div class="info-value">No.66A Damai Complex, Jalan Lumut Off Jalan Ipoh, 50400 Kuala Lumpur, Wilayah Persekutuan</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Origin</div>
+                        <div class="info-value">Malaysia</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="financial-summary">
+                <div class="financial-item">
+                    <div class="financial-label">ISSUED SHARE CAPITAL</div>
+                    <div class="financial-value">RM 100.00</div>
+                    <div class="financial-details">100 Ordinary Shares</div>
+                </div>
+                <div class="financial-item">
+                    <div class="financial-label">TOTAL SHARES</div>
+                    <div class="financial-value">100</div>
+                    <div class="financial-details">Equally Distributed</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Directors & Officers -->
+        <section id="directors" class="section" style="margin-top: 50px;">
+            <h2 class="section-title">Directors & Officers</h2>
+            
+            <div class="people-grid">
+                <div class="person-card">
+                    <div class="person-name">Ahmad Bin Haji Zainudin, Haji</div>
+                    <div class="info-item">
+                        <div class="info-label">IC Number</div>
+                        <div class="info-value">530711-13-5007</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Designation</div>
+                        <div class="info-value">Director</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Appointment Date</div>
+                        <div class="info-value">28 November 2025</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Address</div>
+                        <div class="info-value">No.174 Jalan Astana, Petra Jaya, 93050 Kuching, Sarawak, Malaysia</div>
+                    </div>
+                </div>
+                
+                <div class="person-card">
+                    <div class="person-name">Koymail Nadeem</div>
+                    <div class="info-item">
+                        <div class="info-label">Passport Number</div>
+                        <div class="info-value">DQ9459853</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Designation</div>
+                        <div class="info-value">Director</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Appointment Date</div>
+                        <div class="info-value">28 November 2025</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Address</div>
+                        <div class="info-value">29/C Asad Jan Road, 54000 Lahore, Pakistan</div>
+                    </div>
+                </div>
+                
+                <div class="person-card">
+                    <div class="person-name">Anthony Sammy A/L Rathnam</div>
+                    <div class="info-item">
+                        <div class="info-label">IC Number</div>
+                        <div class="info-value">571115-08-6529</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Designation</div>
+                        <div class="info-value">Company Secretary</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Appointment Date</div>
+                        <div class="info-value">25 November 2025</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Address</div>
+                        <div class="info-value">No. 66A Damai Complex, Jalan Lumut Off Jalan Ipoh, 50400 Kuala Lumpur, Wilayah Persekutuan</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Shareholders -->
+        <section id="shareholders" class="section" style="margin-top: 50px;">
+            <h2 class="section-title">Shareholders / Members</h2>
+            
+            <div class="info-card">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Shareholder Name</div>
+                        <div class="info-value">Ahmad Bin Zainudin</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">IC Number</div>
+                        <div class="info-value">530711-13-5007</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Number of Shares</div>
+                        <div class="info-value">50 (50%)</div>
+                    </div>
+                </div>
+                
+                <div style="height: 1px; background-color: #e2e8f0; margin: 25px 0;"></div>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Shareholder Name</div>
+                        <div class="info-value">Koymail Nadeem</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Passport Number</div>
+                        <div class="info-value">DQ9459853</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Number of Shares</div>
+                        <div class="info-value">50 (50%)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Financial Summary -->
+        <section id="financial" class="section" style="margin-top: 50px;">
+            <h2 class="section-title">Financial Information</h2>
+            
+            <div class="info-card">
+                <p style="margin-bottom: 20px; color: #718096;">As a newly incorporated company (15 October 2025), Unity Soul Sdn. Bhd. has not yet filed financial statements. The company's first financial year end will be determined and reported in accordance with Malaysian regulations.</p>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Auditor</div>
+                        <div class="info-value">Not yet appointed</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Financial Year End</div>
+                        <div class="info-value">To be determined</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Company Charges</div>
+                        <div class="info-value">No information recorded</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UNITY SOUL SDN. BHD.</h3>
+                    <p><i class="fas fa-building"></i> No.66A Damai Complex</p>
+                    <p>Jalan Lumut Off Jalan Ipoh</p>
+                    <p>50400 Kuala Lumpur</p>
+                    <p>Wilayah Persekutuan, Malaysia</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Company Details</h3>
+                    <p><i class="fas fa-id-card"></i> Reg. No: 202501048546 (1649954-M)</p>
+                    <p><i class="fas fa-calendar-alt"></i> Incorporated: 15 October 2025</p>
+                    <p><i class="fas fa-briefcase"></i> Business: Holding Company & Wholesale</p>
+                    <p><i class="fas fa-chart-line"></i> Status: Existing</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>SSM Information</h3>
+                    <p><i class="fas fa-info-circle"></i> This information is generated from SSM e-info Services</p>
+                    <p><i class="fas fa-print"></i> Printing Date: 05 December 2025</p>
+                    <p><i class="fas fa-database"></i> As at: 05-12-2025 09:27:10</p>
+                    <p><i class="fas fa-exclamation-triangle"></i> Information is subject to change</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 Unity Soul Sdn. Bhd. All company information is extracted from the official SSM record as of 05 December 2025.</p>
+                <p style="margin-top: 10px; font-size: 0.85rem;">Disclaimer: Although all efforts have been carried out to ensure that the information provided is accurate and up to date, the Registrar will not be liable for any losses arising from any inaccurate or omitted information.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Update active nav link
+                document.querySelectorAll('nav a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    currentSection = '#' + section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+```
+
+
